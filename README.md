@@ -1,70 +1,29 @@
-# ✨ Lumora
+# Lumora
 
-**Illuminate your knowledge.**
+Lumora is a platform where you can upload your documents and ask questions about them. The answers come from your own documents, and each one shows which part of which file it came from, so you can check it yourself.
 
-Lumora is an AI-powered research platform. Upload your documents, search them by meaning, and ask questions. You get answers with citations to the exact source passages.
+I'm building this to learn backend and AI engineering properly: how RAG works, how embeddings and vector search work, and what it takes to make an AI app reliable enough for real users. It's still a work in progress.
 
-> 🚧 In active development. I'm building this project from scratch to learn production-level backend and AI engineering.
+## What it will do
 
----
+- Upload PDFs, Word files and text files
+- Search your documents by meaning, not just exact words
+- Ask questions and get answers with links to the source
+- Say "I couldn't find this" instead of making up an answer
+- Research mode: break a big question into smaller ones and write a short report with sources
 
-## 💡 What makes it different
+## How it works
 
-- **Verifiable citations:** every answer links to the exact passage it came from
-- **Honest answers:** it says "not found" instead of making things up
-- **Research Mode:** breaks big questions into steps and writes a cited research report
-- **Measured quality:** answer accuracy is tested with an evaluation suite
+When you upload a file, Lumora pulls out the text, splits it into small pieces, and stores each piece along with an embedding (a list of numbers that captures what the text means). When you ask a question, it finds the pieces closest in meaning and gives them to an LLM, which writes the answer using only that text.
 
----
+## Tech stack
 
-## ✨ Features (planned)
+React and TypeScript on the frontend, NestJS on the backend, PostgreSQL with pgvector for storage and search, Redis for caching and background jobs, and Docker and AWS for deployment.
 
-- 📄 Upload PDF, DOCX, TXT and Markdown files
-- 🔍 Semantic and keyword (hybrid) search
-- 🤖 Ask questions using RAG (Retrieval-Augmented Generation)
-- 📌 Answers with clickable source citations
-- ⚡ Streaming responses
-- 🔐 User accounts with private documents
+## Running it locally
 
----
+Setup steps coming soon.
 
-## ⚙️ How it works
-
-1. You upload a document
-2. It's split into chunks and turned into embeddings
-3. The embeddings are stored in PostgreSQL with pgvector
-4. When you ask a question, the most relevant chunks are found
-5. The LLM answers using only those chunks, with citations
-
----
-
-## 🧰 Tech Stack
-
-- **Frontend:** React, TypeScript
-- **Backend:** Node.js, NestJS
-- **Database:** PostgreSQL + pgvector
-- **Cache / Queue:** Redis
-- **AI:** LLM and embedding APIs
-- **Infrastructure:** Docker, AWS
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Project setup and Docker
-- [ ] Document upload and storage
-- [ ] Text extraction and chunking
-- [ ] Embeddings and semantic search
-- [ ] RAG answers with citations
-- [ ] Research Mode and source comparison
-- [ ] Deployment on AWS
-
----
-
-## 📄 License
+## License
 
 MIT
-
----
-
-Built by **Sushant Mangore** · Pune, India
