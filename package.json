@@ -1,0 +1,9 @@
+{
+  "name": "lumora",
+  "private": true,
+  "description": "Ask questions about your documents and get answers with sources",
+  "author": "Sushant Mangore",
+  "license": "MIT",
+  "scripts": {},
+  "packageManager": "pnpm@10.9.0"
+}
